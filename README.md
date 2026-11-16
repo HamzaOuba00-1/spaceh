@@ -11,7 +11,8 @@ Hamza Ouba's lab: a single-page showcase of projects that are online and can be 
 ## Getting started
 
 ```sh
-nvm use        # Node 22
+nvm install 22   # Node >= 22.12
+nvm use 22
 npm install    # also installs the pre-commit hook
 npm run dev
 ```
