@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Development-only design system preview: served by `npm run dev` at /styleguide.html, not built. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Styleguide · spaceh</title>
+    <script type="module">
+      import './src/styles/index.css';
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="container section stack">
+      <header class="section-header">
+        <p class="eyebrow">Design system</p>
+        <h1>Hamza Ouba</h1>
+        <p class="lead">Typography, colours, glass surfaces and components used across the lab.</p>
+      </header>
+
+      <section class="stack" aria-labelledby="t-type">
+        <h2 id="t-type">Type scale</h2>
+        <p style="font-size: var(--text-3xl); font-weight: 700; line-height: 1.1">Heading 3xl</p>
+        <p style="font-size: var(--text-2xl); font-weight: 700; line-height: 1.1">Heading 2xl</p>
+        <h3>Heading xl — card title</h3>
+        <p>Body 16 px. I explore data, build predictive models and turn insights into impact.</p>
+        <p style="font-size: var(--text-sm); color: var(--color-text-muted)">Small 14 px, muted.</p>
+      </section>
+
+      <section class="stack" aria-labelledby="t-btn">
+        <h2 id="t-btn">Buttons, tags and status</h2>
+        <div class="cluster">
+          <a class="btn btn-primary" href="#main">See projects</a>
+          <a class="btn btn-ghost" href="#main">GitHub</a>
+          <span class="tag">Machine learning</span>
+          <span class="tag">MLOps</span>
+          <span class="status status-live">Live</span>
+          <span class="status status-wip">In progress</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="t-cards">
+        <h2 id="t-cards" class="section-header">Cards on the 12-column grid</h2>
+        <ul class="grid" role="list">
+          <li class="span-full md-span-4 lg-span-4">
+            <article class="card glass">
+              <div class="card-media" role="presentation"></div>
+              <div class="card-body">
+                <div class="card-head">
+                  <h3>Electricity Demand Forecasting</h3>
+                  <span class="status status-live">Live</span>
+                </div>
+                <p class="card-desc">
+                  End-to-end MLOps pipeline forecasting Grand Est electricity consumption 24 h
+                  ahead.
+                </p>
+                <div class="cluster">
+                  <span class="tag">Time series</span><span class="tag">MLOps</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-primary" href="#main">Open</a>
+                  <a class="btn btn-ghost" href="#main">Code</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="span-full md-span-4 lg-span-4">
+            <article class="card glass">
+              <div class="card-media" role="presentation"></div>
+              <div class="card-body">
+                <div class="card-head">
+                  <h3>RAG on Kubernetes Docs</h3>
+                  <span class="status status-wip">In progress</span>
+                </div>
+                <p class="card-desc">Short description.</p>
+                <div class="cluster"><span class="tag">LLM</span></div>
+                <div class="card-actions">
+                  <a class="btn btn-ghost" href="#main">Code</a>
+                </div>
+              </div>
+            </article>
+          </li>
+          <li class="span-full md-span-4 lg-span-4">
+            <article class="card glass">
+              <div class="card-media" role="presentation"></div>
+              <div class="card-body">
+                <div class="card-head">
+                  <h3>A much longer project title that wraps onto two lines</h3>
+                  <span class="status status-wip">In progress</span>
+                </div>
+                <p class="card-desc">
+                  A deliberately long description that goes well beyond two lines so we can check
+                  that clamping keeps every card the same height and the buttons on one line.
+                </p>
+                <div class="cluster">
+                  <span class="tag">Deep learning</span><span class="tag">Vision</span>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-primary" href="#main">Open</a>
+                  <a class="btn btn-ghost" href="#main">Code</a>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
