@@ -1,0 +1,33 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+ul[role='list'] {
+  padding: 0;
+  list-style: none;
+}
+
+dd {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}

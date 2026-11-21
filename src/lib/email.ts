@@ -1,7 +1,3 @@
-/**
- * Builds the mailto link at runtime so the address is never present
- * in the static HTML that scrapers read.
- */
-export function buildMailto(user: string, domain: string): string {
-  return `mailto:${user}@${domain}`;
-}
+export const reverse = (text: string): string => [...text].reverse().join('');
+
+export const mailto = (user: string, domain: string): string => `mailto:${user}@${domain}`;

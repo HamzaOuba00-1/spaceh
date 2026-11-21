@@ -1,10 +1,8 @@
-// Entry point. Sections are mounted here in the "sections" step.
 import './styles/index.css';
-import { profile } from './data/profile';
+import { revealEmailLinks } from './client/email';
+import { initFilter } from './client/filter';
+import { initProjectDetails } from './client/project-details';
 
-const main = document.querySelector<HTMLElement>('#main');
-if (main) {
-  const h1 = document.createElement('h1');
-  h1.textContent = profile.name;
-  main.append(h1);
-}
+revealEmailLinks();
+initFilter();
+initProjectDetails();

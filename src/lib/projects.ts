@@ -1,38 +1,37 @@
-import type { Project, ProjectStatus } from '../data/types';
+import type { Project } from '../data/types';
 
-export const DESCRIPTION_MAX_LENGTH = 140;
-export const MAX_TAGS = 4;
+export const DESCRIPTION_MAX = 240;
+const STACK_MAX = 10;
 
-/** A project is "live" as soon as it has a public URL. */
-export function getStatus(project: Project): ProjectStatus {
-  return project.liveUrl === null ? 'wip' : 'live';
+const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function httpsUrl(value: string): URL | null {
+  const url = URL.parse(value);
+  return url?.protocol === 'https:' && !url.username && !url.password ? url : null;
 }
 
-function isHttpsUrl(value: string): boolean {
-  try {
-    return new URL(value).protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
-
-/** Returns a list of human-readable problems; an empty list means the data is valid. */
-export function validateProjects(list: readonly Project[]): string[] {
+export function validateProjects(list: readonly Project[], domain?: string): string[] {
   const errors: string[] = [];
-  const ids = new Set<string>();
+  const seen = new Set<string>();
 
   for (const p of list) {
     const at = `project "${p.id}"`;
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id)) errors.push(`${at}: id must be kebab-case`);
-    if (ids.has(p.id)) errors.push(`${at}: duplicate id`);
-    ids.add(p.id);
-    if (p.title.trim() === '') errors.push(`${at}: empty title`);
-    if (p.description.length > DESCRIPTION_MAX_LENGTH)
-      errors.push(`${at}: description longer than ${DESCRIPTION_MAX_LENGTH} characters`);
-    if (p.tags.length < 1 || p.tags.length > MAX_TAGS)
-      errors.push(`${at}: needs 1 to ${MAX_TAGS} tags`);
-    if (p.liveUrl !== null && !isHttpsUrl(p.liveUrl)) errors.push(`${at}: liveUrl must be https`);
-    if (!isHttpsUrl(p.codeUrl)) errors.push(`${at}: codeUrl must be https`);
+    if (!KEBAB.test(p.id)) errors.push(`${at}: id must be kebab-case`);
+    if (seen.has(p.id)) errors.push(`${at}: duplicate id`);
+    seen.add(p.id);
+    if (!p.title.trim()) errors.push(`${at}: empty title`);
+    if (!p.description.trim()) errors.push(`${at}: empty description`);
+    if (p.description.length > DESCRIPTION_MAX)
+      errors.push(`${at}: description over ${DESCRIPTION_MAX} characters`);
+    if (!p.category.trim()) errors.push(`${at}: empty category`);
+    if (p.stack.length === 0 || p.stack.length > STACK_MAX || p.stack.some((t) => !t.trim()))
+      errors.push(`${at}: stack needs 1 to ${STACK_MAX} entries`);
+    const url = httpsUrl(p.url);
+    if (!url) errors.push(`${at}: url must be https`);
+    else if (domain && !url.hostname.endsWith(`.${domain}`))
+      errors.push(`${at}: url must be on a subdomain of ${domain}`);
+    if (p.sourceUrl !== null && !httpsUrl(p.sourceUrl))
+      errors.push(`${at}: sourceUrl must be https`);
   }
   return errors;
 }

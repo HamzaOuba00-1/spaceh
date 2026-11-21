@@ -1,147 +1,73 @@
-/* Reset, typography and page-level styles. */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-* {
-  margin: 0;
-}
-
 html {
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
+  background: var(--bg);
+  scroll-padding-block-start: 1rem;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: clip;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  line-height: var(--leading-body);
-  font-optical-sizing: auto;
+  min-block-size: 100dvh;
+  color: var(--text);
+  font: 400 var(--t-base) / 1.6 var(--font-sans);
+  font-feature-settings: 'cv11', 'ss01';
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-/* Diffuse violet halos behind the content. Fixed so they never affect layout. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40rem 30rem at 15% -5%, rgb(139 92 246 / 0.22), transparent 70%),
-    radial-gradient(36rem 28rem at 95% 30%, rgb(124 58 237 / 0.16), transparent 70%),
-    radial-gradient(44rem 32rem at 40% 110%, rgb(91 33 182 / 0.18), transparent 70%);
 }
 
 h1,
-h2,
-h3 {
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  font-weight: 700;
-  text-wrap: balance;
-}
-
-h1 {
-  font-size: var(--text-4xl);
-}
-
 h2 {
-  font-size: var(--text-3xl);
-}
-
-h3 {
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
   font-weight: 600;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 p {
   text-wrap: pretty;
-  overflow-wrap: break-word;
-}
-
-img,
-svg {
-  display: block;
-  max-width: 100%;
-}
-
-img {
-  height: auto;
 }
 
 a {
-  color: var(--color-accent-text);
-  text-underline-offset: 0.2em;
+  color: inherit;
 }
 
-a:hover {
-  color: var(--color-text);
-}
-
-ul[role='list'] {
-  list-style: none;
-  padding: 0;
+button {
+  font: inherit;
+  cursor: pointer;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
-  border-radius: var(--radius-sm);
 }
 
 ::selection {
-  background: var(--color-accent-strong);
-  color: var(--color-on-accent);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
-.skip-link {
+.sr-only {
   position: absolute;
-  top: var(--space-2);
-  left: var(--space-2);
-  z-index: 100;
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-sm);
-  background: var(--color-accent-strong);
-  color: var(--color-on-accent);
-  font-weight: 600;
-  transform: translateY(-200%);
-}
-
-.skip-link:focus {
-  transform: none;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+  inline-size: 1px;
+  block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  translate: 0 -200%;
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  &:focus {
+    translate: none;
   }
 }

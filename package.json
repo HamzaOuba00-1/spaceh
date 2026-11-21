@@ -3,9 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Hamza Ouba's lab: a showcase of online projects at spaceh.online",
+  "description": "spaceh: a lab of deployed data and machine learning projects",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "vite",
@@ -17,7 +17,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "precommit": "node scripts/check-staged.mjs",
+    "precommit": "node scripts/check-staged.ts",
     "prepare": "simple-git-hooks"
   },
   "simple-git-hooks": {
@@ -26,7 +26,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.63.0",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^22.20.5",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",

@@ -1,79 +1,35 @@
 import type { Project } from './types';
 
-/**
- * Projects displayed in the lab, in display order.
- * To add a project, append an entry: no component change is needed.
- * Source: https://hamzaouba.space (project titles, summaries and repositories).
- */
 export const projects: readonly Project[] = [
   {
-    id: 'tounum-vision-pipeline',
-    title: 'TouNum Vision Pipeline',
+    id: 'veloflow',
+    title: 'VéloFlow',
     description:
-      'Three-stage deep-learning pipeline for scanned archives: detect photos, denoise them, then caption them.',
-    tags: ['Deep learning', 'Computer vision'],
-    liveUrl: null, // TODO: add the live demo URL
-    codeUrl: 'https://github.com/HamzaOuba00-1/tounum-vision-pipeline',
-    image: null, // TODO: add a screenshot (1600×900) in src/assets/projects/
-  },
-  {
-    id: 'eco2mix-grandest',
-    title: 'Electricity Demand Forecasting',
-    description:
-      'End-to-end MLOps pipeline forecasting Grand Est electricity consumption 24 h ahead from RTE éCO2mix open data.',
-    tags: ['Time series', 'MLOps'],
-    liveUrl: null, // TODO: add the live demo URL
-    codeUrl: 'https://github.com/HamzaOuba00-1/eco2mix-grandest',
-    image: null, // TODO: add a screenshot (1600×900) in src/assets/projects/
-  },
-  {
-    id: 'rag-k8s-eval',
-    title: 'RAG on Kubernetes Docs',
-    description:
-      'RAG system over the official Kubernetes documentation, with an evaluation layer for faithfulness and hallucinations.',
-    tags: ['LLM', 'RAG'],
-    liveUrl: null, // TODO: add the live demo URL
-    codeUrl: 'https://github.com/HamzaOuba00-1/rag-k8s-eval',
-    image: null, // TODO: add a screenshot (1600×900) in src/assets/projects/
-  },
-  {
-    id: 'diabetes-prediction-mlops',
-    title: 'Diabetes Prediction with MLOps',
-    description:
-      'Diabetes risk prediction on CDC health survey data, built as a reproducible machine learning project.',
-    tags: ['Machine learning', 'MLOps'],
-    liveUrl: null, // TODO: add the live demo URL
-    codeUrl: 'https://github.com/HamzaOuba00-1/diabetes-prediction-mlops',
-    image: null, // TODO: add a screenshot (1600×900) in src/assets/projects/
-  },
-  {
-    id: 'self-supervised-visual-representation-learning',
-    title: 'Self-Supervised Representation Learning',
-    description:
-      'Comparative study of SimCLR, DINO and MAE against a supervised baseline on CIFAR-10.',
-    tags: ['Deep learning', 'Vision'],
-    liveUrl: null, // TODO: add the live demo URL
-    codeUrl: 'https://github.com/HamzaOuba00-1/self-supervised-visual-representation-learning',
-    image: null, // TODO: add a screenshot (1600×900) in src/assets/projects/
-  },
-  {
-    id: 'medical-classification-comparative-study',
-    title: 'Medical Classification Study',
-    description:
-      'How dataset size shapes model behaviour, on breast cancer diagnosis and stroke prediction.',
-    tags: ['Machine learning', 'Healthcare'],
-    liveUrl: null, // TODO: add the live demo URL
-    codeUrl: 'https://github.com/HamzaOuba00-1/medical-classification-comparative-study',
-    image: null, // TODO: add a screenshot (1600×900) in src/assets/projects/
-  },
-  {
-    id: 'graph-product-recommendation',
-    title: 'Graph-Based Recommendation',
-    description:
-      'E-commerce recommendation engine benchmarked on PostgreSQL versus Azure Cosmos DB (Gremlin).',
-    tags: ['Recommender systems', 'Graph'],
-    liveUrl: null, // TODO: add the live demo URL
-    codeUrl: 'https://github.com/HamzaOuba00-1/graph-product-recommendation',
-    image: null, // TODO: add a screenshot (1600×900) in src/assets/projects/
+      'Live forecasts of bikes, e-bikes and free docks at the ~1,500 Vélib’ stations of Greater Paris, 15, 30 and 60 minutes ahead, with the risk of each station running empty or full.',
+    highlight:
+      '29% better than “nothing changes” at predicting empty or full stations, measured on days the model never saw.',
+    details: [
+      'End-to-end in production: a collector reads the Vélib’ feed every 30 s, and every 10 minutes a LightGBM model forecasts all stations for a web app and a REST API.',
+      'Weekly MLOps loop: a Cloud Run job trains a challenger, scores it against the model in service on unseen days, promotes it only if it is better, and keeps one-command rollback.',
+      'Honest uncertainty: calibrated probabilities and conformal 80% intervals per group of stations (Mondrian), 18% narrower than a single ± k.',
+      'Built like a product: 414 tests (97% coverage), strict typing, infrastructure as code, least-privilege cloud identities, all on the Google Cloud free tier.',
+    ],
+    logo: '/projects/veloflow-logo.png',
+    category: 'Machine learning · MLOps',
+    stack: [
+      'Python',
+      'LightGBM',
+      'Polars',
+      'FastAPI',
+      'Streamlit',
+      'Google Cloud Run',
+      'Cloud Storage',
+      'Cloud Scheduler',
+      'Docker',
+      'GitHub Actions',
+    ],
+    status: 'live',
+    url: 'https://veloflow.spaceh.online',
+    sourceUrl: 'https://github.com/HamzaOuba00-1/veloflow',
   },
 ];

@@ -1,57 +1,47 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { composite, contrastRatio, parseHex, type Rgb } from '../../src/lib/contrast';
+import { contrast, parseColor, type Rgb } from './contrast';
 
-const css = readFileSync(new URL('../../src/styles/tokens.css', import.meta.url), 'utf8');
+const tokens = readFileSync(new URL('../../src/styles/tokens.css', import.meta.url), 'utf8');
 
-function token(name: string): Rgb {
-  const m = new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`).exec(css);
-  if (!m?.[1]) throw new Error(`Token --${name} not found as a hex colour`);
-  return parseHex(m[1]);
-}
+const token = (name: string): ReturnType<typeof parseColor> => {
+  const value = new RegExp(`--${name}:\\s*([^;]+);`).exec(tokens)?.[1]?.trim();
+  if (!value) throw new Error(`--${name} not found`);
+  const alias = /^var\(--([\w-]+)\)$/.exec(value)?.[1];
+  return alias ? token(alias) : parseColor(value);
+};
+const solid = (name: string): Rgb => token(name).rgb;
 
-const bg = token('color-bg');
-const accent = token('color-accent');
-// Brightest point behind content: the strongest halo (accent at 22 %) over the page background.
-const haloPeak = composite(accent, 0.22, bg);
-// Glass card (rgb(28 22 44) at 62 %) over that halo peak: worst case for text on glass.
-const glassOnHalo = composite([28, 22, 44], 0.62, haloPeak);
-const glassFallback = token('glass-bg-fallback');
+const surfaces: Record<string, Rgb> = {
+  page: solid('bg'),
+  panel: solid('panel'),
+  'illustration panel': solid('illustration-bg'),
+  card: solid('card'),
+  'card (hover)': solid('card-hover'),
+};
 
-const AA = 4.5;
-
-describe('contrast helpers', () => {
-  it('matches known WCAG values', () => {
-    expect(contrastRatio([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 5);
-    expect(contrastRatio([255, 255, 255], [255, 255, 255])).toBe(1);
+describe('parseColor', () => {
+  it('reads hex and oklch', () => {
+    expect(parseColor('#ffffff').rgb).toEqual([1, 1, 1]);
+    const white = parseColor('oklch(100% 0 0)').rgb;
+    white.forEach((c) => expect(c).toBeCloseTo(1, 3));
+    expect(parseColor('oklch(50% 0.1 200 / 0.4)').alpha).toBe(0.4);
+  });
+  it('matches the WCAG reference ratio for black on white', () => {
+    expect(contrast([0, 0, 0], [1, 1, 1])).toBeCloseTo(21, 5);
   });
 });
 
-describe('design token contrast (WCAG AA, 4.5:1)', () => {
-  const textTokens = ['color-text', 'color-text-muted', 'color-accent-text'] as const;
-  const surfaces: Record<string, Rgb> = { bg, haloPeak, glassOnHalo, glassFallback };
-
-  for (const t of textTokens) {
-    for (const [surfaceName, surface] of Object.entries(surfaces)) {
-      it(`${t} on ${surfaceName}`, () => {
-        expect(contrastRatio(token(t), surface)).toBeGreaterThanOrEqual(AA);
+describe('text contrast is at least 4.5:1 (WCAG AA)', () => {
+  for (const text of ['text', 'text-muted', 'accent']) {
+    for (const [name, surface] of Object.entries(surfaces)) {
+      it(`--${text} on ${name}`, () => {
+        expect(contrast(solid(text), surface)).toBeGreaterThanOrEqual(4.5);
       });
     }
   }
 
-  it('white on the primary button', () => {
-    expect(
-      contrastRatio(token('color-on-accent'), token('color-accent-strong')),
-    ).toBeGreaterThanOrEqual(AA);
-  });
-
-  it('white on the hovered primary button', () => {
-    expect(
-      contrastRatio(token('color-on-accent'), token('color-accent-strong-hover')),
-    ).toBeGreaterThanOrEqual(AA);
-  });
-
-  it('white on the raw accent fails, which is why the accent is decorative only', () => {
-    expect(contrastRatio(token('color-on-accent'), accent)).toBeLessThan(AA);
+  it.each(['accent', 'accent-hover'])('--on-accent on --%s', (fill) => {
+    expect(contrast(solid('on-accent'), solid(fill))).toBeGreaterThanOrEqual(4.5);
   });
 });

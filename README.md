@@ -1,48 +1,47 @@
-# spaceh.online
+# SPACEH
 
-Hamza Ouba's lab: a single-page showcase of projects that are online and can be opened directly.
+SPACEH est le catalogue de mes applications déployées. Le site est généré par Vite à partir
+de données TypeScript. Les fiches et leurs liens sont disponibles dès le chargement.
+Les filtres apparaissent lorsque le catalogue contient plusieurs catégories.
 
-## Stack
+## Lancer le site
 
-- Vite + strict TypeScript, no UI framework (static, data-driven content).
-- Self-hosted Inter Variable font, no third-party request at load time.
-- Vitest (unit), Playwright + axe-core (layout and accessibility), ESLint, Prettier.
-
-## Getting started
+Avec Node.js 22.18 ou plus récent, depuis le dossier du projet :
 
 ```sh
-nvm install 22   # Node >= 22.12
-nvm use 22
-npm install    # also installs the pre-commit hook
+npm ci
 npm run dev
 ```
 
-## Scripts
+| Commande           | Usage                                               |
+| ------------------ | --------------------------------------------------- |
+| `npm run dev`      | Serveur local                                       |
+| `npm run build`    | Vérifier TypeScript et générer le site dans `dist/` |
+| `npm run preview`  | Afficher le site généré en local                    |
+| `npm run lint`     | Vérifier le code et le formatage                    |
+| `npm test`         | Exécuter les tests unitaires                        |
+| `npm run test:e2e` | Exécuter les tests navigateur et d’accessibilité    |
 
-| Script              | Purpose                                                      |
-| ------------------- | ------------------------------------------------------------ |
-| `npm run dev`       | Local dev server (`/styleguide.html`: design system preview) |
-| `npm run build`     | Type-check and build to `dist/`                              |
-| `npm run lint`      | ESLint + Prettier check                                      |
-| `npm run typecheck` | TypeScript, no emit                                          |
-| `npm test`          | Unit tests                                                   |
-| `npm run test:e2e`  | Playwright layout and accessibility test                     |
+Avant la première exécution des tests navigateur, installer Chromium et WebKit avec
+`npx playwright install chromium webkit`.
 
-## Adding a project
+## Ajouter une application
 
-Append an entry to [`src/data/projects.ts`](src/data/projects.ts). The data is validated by the unit tests
-(kebab-case id, description ≤ 140 characters, 1–4 tags, https URLs). A project is shown as **Live** once
-`liveUrl` is set.
+Compléter le tableau dans [src/data/projects.ts](src/data/projects.ts) avec un identifiant
+unique en kebab-case, un nom, une description (240 caractères maximum), une catégorie, le
+statut (`live` ou `wip`), une à quatre technologies et le lien HTTPS vers l’application. Renseigner
+`sourceUrl` avec l’URL HTTPS du code source s’il est public, ou `null`.
 
-## Design system
+Place le logo dans `public/projects/` et renseigne `logo` avec son chemin public, par exemple
+`/projects/veloflow-logo.png`. Une carte sans logo affiche l’initiale du projet.
+Le champ `details` permet d’ajouter une liste de points à la fiche détaillée.
+Le champ `highlight` peut mettre en avant un résultat ou une fonctionnalité sur la carte et dans la fiche.
 
-All colours, spacing, radii, shadows, blurs and type sizes are CSS variables in
-[`src/styles/tokens.css`](src/styles/tokens.css). `tests/unit/contrast.test.ts` reads that file and fails if a text
-colour drops below WCAG AA (4.5:1) on the page background, the brightest halo or the glass cards.
+La génération valide le catalogue. Les tests navigateur utilisent aussi des fiches de
+[test](tests/fixtures/projects.ts) pour vérifier la grille et le filtrage avec plusieurs projets.
+Le site prêt à héberger est généré dans `dist/`.
 
-The Inter Variable font (SIL OFL 1.1, latin subset) is self-hosted in `src/assets/fonts/`.
+## Crochet de pré-commit
 
-## Pre-commit hook
-
-`scripts/check-staged.mjs` blocks files over 500 KB, credential files (`.env`, `*.pem`, SSH keys…) and
-content that looks like an API key or token.
+[`scripts/check-staged.ts`](scripts/check-staged.ts) contrôle la taille et le contenu des fichiers
+indexés et détecte certains secrets avant le commit.

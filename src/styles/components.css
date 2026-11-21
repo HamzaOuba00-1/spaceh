@@ -1,202 +1,51 @@
-/* Reusable UI pieces: glass surface, buttons, tags, status badge, card. */
-
-/* Glass surface. Opaque fallback first, frosted glass where supported. */
-.glass {
-  position: relative;
-  background-color: var(--glass-bg-fallback);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
+.btn,
+.filter-btn {
+  min-block-size: var(--target);
+  min-inline-size: var(--target);
+  padding-inline: 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--t-sm);
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
 }
 
-.glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--glass-highlight);
-  pointer-events: none;
-}
-
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .glass {
-    background-color: var(--glass-bg);
-    -webkit-backdrop-filter: blur(var(--blur-card)) saturate(140%);
-    backdrop-filter: blur(var(--blur-card)) saturate(140%);
-  }
-}
-
-/* Buttons. Same height everywhere so rows line up on one baseline. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  min-height: var(--tap-target);
-  padding: 0 var(--space-4);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  font: inherit;
-  font-size: var(--text-sm);
+  gap: 0.5rem;
   font-weight: 600;
-  line-height: 1;
   text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.btn svg {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
 }
 
 .btn-primary {
-  background-color: var(--color-accent-strong);
-  color: var(--color-on-accent);
-}
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
 
-.btn-primary:hover {
-  background-color: var(--color-accent-strong-hover);
-  color: var(--color-on-accent);
-}
-
-.btn-ghost {
-  border-color: rgb(255 255 255 / 0.16);
-  background-color: rgb(255 255 255 / 0.04);
-  color: var(--color-text);
-}
-
-.btn-ghost:hover {
-  border-color: rgb(255 255 255 / 0.32);
-  color: var(--color-text);
-}
-
-/* Tags */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.75rem; /* 28 */
-  padding: 0 var(--space-3);
-  border: 1px solid rgb(167 139 250 / 0.28);
-  border-radius: var(--radius-sm);
-  background: rgb(139 92 246 / 0.1);
-  color: var(--color-accent-text);
-  font-size: var(--text-sm);
-  line-height: 1;
-}
-
-/* Status badge: a coloured dot plus a text label, never colour alone. */
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.status::before {
-  content: '';
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--radius-pill);
-  background: currentColor;
-}
-
-.status-live::before {
-  background: var(--color-live);
-  box-shadow: 0 0 0 3px rgb(74 222 128 / 0.2);
-}
-
-.status-wip::before {
-  background: var(--color-wip);
-}
-
-/* Card: equal heights come from the grid row; the action row is pinned to the bottom. */
-.card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-  transition:
-    transform var(--duration-reveal) var(--ease-out),
-    box-shadow var(--duration-reveal) var(--ease-out),
-    border-color var(--duration-reveal) var(--ease-out);
-}
-
-.card-media {
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  object-fit: cover;
-  background:
-    radial-gradient(120% 120% at 0% 0%, rgb(139 92 246 / 0.35), transparent 60%),
-    var(--color-bg-raised);
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-6);
-}
-
-.card-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.card-desc {
-  display: -webkit-box;
-  min-height: calc(2em * var(--leading-body));
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  color: var(--color-text-muted);
-}
-
-.card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: auto;
-}
-
-@media (hover: hover) {
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: rgb(167 139 250 / 0.3);
-    box-shadow: var(--shadow-card-hover);
+  &:hover {
+    background: var(--accent-hover);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .card:hover {
-    transform: none;
-  }
+.btn-ghost:hover,
+.filter-btn:hover {
+  border-color: var(--accent);
+  background: var(--card-hover);
 }
 
-/* Scroll reveal, applied by JS only when motion is allowed.
-   Put it on the grid item wrapper, not on .card, so it does not fight the hover transform. */
-.reveal {
-  opacity: 0;
-  transform: translateY(8px);
-  transition:
-    opacity var(--duration-reveal) var(--ease-out),
-    transform var(--duration-reveal) var(--ease-out);
+.filter-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--panel);
+  color: var(--accent);
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+.arrow {
+  flex: none;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
 }

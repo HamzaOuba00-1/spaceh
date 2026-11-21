@@ -1,6 +1,10 @@
 import { expect, it } from 'vitest';
-import { buildMailto } from '../../src/lib/email';
+import { mailto, reverse } from '../../src/lib/email';
 
-it('builds a mailto link from its parts', () => {
-  expect(buildMailto('jane', 'example.com')).toBe('mailto:jane@example.com');
+it('builds a mailto link', () => {
+  expect(mailto('jane', 'example.com')).toBe('mailto:jane@example.com');
+});
+
+it('reverse is its own inverse', () => {
+  expect(reverse(reverse('hamza.ouba'))).toBe('hamza.ouba');
 });
