@@ -48,7 +48,11 @@ describe('validateProjects', () => {
   it('needs a category and 1 to 10 stack entries', () => {
     expect(validateProjects([{ ...base, category: ' ' }])).toHaveLength(1);
     expect(validateProjects([{ ...base, stack: [] }])).toHaveLength(1);
-    expect(validateProjects([{ ...base, stack: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'] }])).toHaveLength(1);
+    expect(
+      validateProjects([
+        { ...base, stack: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'] },
+      ]),
+    ).toHaveLength(1);
   });
 
   it('only accepts https URLs', () => {
