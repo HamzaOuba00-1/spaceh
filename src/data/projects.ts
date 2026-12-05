@@ -41,17 +41,15 @@ export const projects: readonly Project[] = [
   {
     id: 'wattcast',
     title: 'WattCast',
-    description:
-      'Day-ahead forecasts of hourly electricity consumption in the Grand Est region of France, from RTE eCO2mix open data and weather forecasts.',
-    highlight:
-      'MAE 147 MW (3.0%) over two winters of backtests, less than half the error of the best persistence baseline.',
+    description: 'Day-ahead forecasts of hourly electricity demand in France’s Grand Est region.',
+    highlight: 'Under half the error of the best persistence baseline (MAE 3.0%).',
     details: [
       'Issued every day at noon for each hour of the next day, using only data known then.',
       'Hourly cycle on Cloud Run; weekly retraining behind quality guardrails, with rollback.',
       '80% and 95% conformal intervals, measured coverage 79.2% and 94.6%.',
     ],
     logo: '/projects/wattcast-logo.png',
-    category: 'Machine learning · Time series',
+    category: 'Machine learning · Energy',
     stack: ['Python', 'scikit-learn', 'DuckDB', 'FastAPI', 'Open-Meteo', 'Google Cloud'],
     status: 'live',
     url: 'https://wattcast.spaceh.online',
