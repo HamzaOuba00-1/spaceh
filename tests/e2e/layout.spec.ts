@@ -166,9 +166,9 @@ test.describe('behaviour', () => {
     );
     await expect(dialog.getByRole('heading', { name: 'How it works' })).toBeVisible();
     await expect(
-      dialog.getByRole('listitem').filter({ hasText: /15, 30, and 60 minutes/ }),
+      dialog.getByRole('listitem').filter({ hasText: /fresh forecasts every 10 minutes/ }),
     ).toBeVisible();
-    await expect(dialog.getByText(/27% lower Brier score/)).toBeVisible();
+    await expect(dialog.getByText(/29% better than/)).toBeVisible();
     await expect(dialog.getByRole('list', { name: 'Tech stack' })).toBeVisible();
     await expect(dialog.getByRole('link', { name: /Source code/ })).toBeVisible();
     await expect(dialog.getByText('App screenshot', { exact: true })).toHaveCount(0);
