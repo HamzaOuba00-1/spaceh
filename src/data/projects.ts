@@ -23,9 +23,8 @@ export const projects: readonly Project[] = [
     id: 'doctruth',
     title: 'DocTruth',
     description:
-      'Answers Kubernetes documentation questions with cited sources, refuses when the docs are silent, and measures every retrieval choice.',
-    highlight:
-      '8/8 out-of-corpus questions refused, zero invalid citations, best retrieval MRR 0.84 [0.75, 0.92].',
+      'Answers Kubernetes docs questions with cited sources, or refuses when the docs are silent.',
+    highlight: '8/8 out-of-corpus questions refused, zero invalid citations, MRR 0.84.',
     details: [
       '12 retrieval setups compared without any LLM, with paired bootstrap confidence intervals.',
       'Qwen 27B cites numbered excerpts or refuses; far better coverage than 7B.',
@@ -49,7 +48,7 @@ export const projects: readonly Project[] = [
       '80% and 95% conformal intervals, measured coverage 79.2% and 94.6%.',
     ],
     logo: '/projects/wattcast-logo.png',
-    category: 'Machine learning · Energy',
+    category: 'Forecasting · MLOps',
     stack: ['Python', 'scikit-learn', 'DuckDB', 'FastAPI', 'Open-Meteo', 'Google Cloud'],
     status: 'live',
     url: 'https://wattcast.spaceh.online',
