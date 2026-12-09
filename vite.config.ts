@@ -20,7 +20,7 @@ function prerender(): Plugin {
         const list = fixtures
           ? (await import('./tests/fixtures/projects.ts')).fixtureProjects
           : projects;
-        const errors = validateProjects(list, fixtures ? undefined : new URL(site.url).hostname);
+        const errors = validateProjects(list, fixtures ? undefined : site.projectDomain);
         if (errors.length > 0) throw new Error(errors.join('\n'));
         const head = `<title>${escapeHtml(copy.meta.title)}</title>
     <meta name="description" content="${escapeHtml(copy.meta.description)}" />

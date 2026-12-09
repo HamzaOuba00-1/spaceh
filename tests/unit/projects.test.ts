@@ -18,7 +18,7 @@ const base: Project = {
 
 describe('project data', () => {
   it('has valid site data and fixtures', () => {
-    expect(validateProjects(projects, new URL(site.url).hostname)).toEqual([]);
+    expect(validateProjects(projects, site.projectDomain)).toEqual([]);
     expect(validateProjects(fixtureProjects)).toEqual([]);
   });
 });
@@ -38,7 +38,7 @@ describe('validateProjects', () => {
   });
 
   it('requires an actual subdomain when the site domain is supplied', () => {
-    const domain = new URL(site.url).hostname;
+    const domain = site.projectDomain;
     expect(validateProjects([{ ...base, url: `https://demo.${domain}` }], domain)).toEqual([]);
     for (const host of [domain, `not-${domain}`, `${domain}.example.com`]) {
       expect(validateProjects([{ ...base, url: `https://${host}` }], domain)).toHaveLength(1);

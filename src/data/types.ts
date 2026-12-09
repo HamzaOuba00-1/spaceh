@@ -18,6 +18,7 @@ export interface Project {
 
 export interface Site {
   url: string;
+  projectDomain: string;
   maintainer: string;
   /** Split so the address never appears in the generated HTML. */
   email: { user: string; domain: string };
